@@ -55,3 +55,17 @@
   .diagram-preview-card img{max-height:none;max-width:100%;width:auto}
   .diagram-edit-button,.diagram-controls{display:none!important}
 }
+
+
+/* Per-item document and diagram menus */
+.workspace-item{display:flex;align-items:flex-start;gap:2px;position:relative;min-width:0}
+.workspace-item>.document-item,.workspace-item>.diagram-item{flex:1 1 auto;width:auto;min-width:0}
+.workspace-item-menu{position:relative;flex:0 0 28px}
+.workspace-item-menu-trigger{display:grid;place-items:center;width:28px;height:30px;padding:0;border:1px solid transparent;border-radius:5px;background:transparent;color:#667085;font:700 18px/1 system-ui,sans-serif;cursor:pointer}
+.workspace-item-menu-trigger:hover,.workspace-item-menu-trigger[aria-expanded=true]{background:#edf2f9;border-color:#dce3ec;color:#26354b}
+.workspace-item-menu-trigger:focus-visible,.workspace-item-menu-popover button:focus-visible{outline:2px solid #245b9a;outline-offset:2px}
+.workspace-item-menu-popover{position:absolute;z-index:30;top:calc(100% + 2px);right:0;min-width:178px;padding:4px;border:1px solid #dce3ec;border-radius:7px;background:#fff;box-shadow:0 8px 24px #10182824}
+.workspace-item-menu-popover button{display:block;width:100%;padding:8px 10px;border:0;border-radius:4px;background:transparent;color:#344054;text-align:left;font:12px/1.4 inherit;white-space:nowrap;cursor:pointer}
+.workspace-item-menu-popover button:hover:not(:disabled){background:#edf2f9}
+.workspace-item-menu-popover button.danger{color:#b42318}
+.workspace-item-menu-popover button:disabled{opacity:.45;cursor:not-allowed}
