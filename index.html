@@ -37,6 +37,7 @@
           <div id="saveStatus" class="save-status" role="status" aria-live="polite">Ready</div>
         </div>
         <div class="document-actions">
+          <button class="button secondary small" id="previewToggle" type="button" disabled>Preview</button>
           <button class="button secondary small" id="printDocument" type="button">Print</button>
           <button class="button secondary small" id="renameDocument" type="button">Rename</button>
           <button class="button danger small" id="deleteDocument" type="button">Delete</button>
@@ -88,11 +89,9 @@
           <p>Open a local folder to edit Markdown documents. Office Suite does not upload or host your files.</p>
         </div>
         <div class="editor-column">
-          <div id="editor" class="editor"></div><textarea id="markdownSource" class="source-editor" spellcheck="false" aria-label="Markdown source" placeholder="Write Markdown here…" hidden></textarea>
-        </div>
-        <div class="preview-column">
-          <div class="preview-heading">PREVIEW</div>
-          <div id="preview" class="preview"></div>
+          <div id="editor" class="editor"></div>
+          <textarea id="markdownSource" class="source-editor" spellcheck="false" aria-label="Markdown source" placeholder="Write Markdown here…" hidden></textarea>
+          <div id="preview" class="preview" hidden></div>
         </div>
       </section>
     </main>
