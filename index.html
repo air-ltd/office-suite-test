@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self';">
+  <meta name="referrer" content="no-referrer">
+  <title>Office Suite — Local Workspace</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./assets/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Office Suite <span>Pages edition</span></div>
+    <div class="top-actions">
+      <button class="button secondary" id="reconnectFolder" type="button" hidden>Reconnect folder</button>
+      <button class="button" id="openFolder" type="button">Open folder</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="workspace-heading">
+        <div class="eyebrow">WORKSPACE</div>
+        <div id="workspaceName" class="workspace-name">No folder selected</div>
+      </div>
+      <button class="button create" id="createDocument" type="button" disabled>+ New document</button>
+      <div class="eyebrow documents-heading">DOCUMENTS</div>
+      <nav id="documents" class="documents" aria-label="Workspace documents">
+        <p class="empty-list">Open a folder to see its Markdown documents.</p>
+      </nav>
+      <p id="supportMessage" class="support-message">Choose a local folder to begin. Your files stay on your device.</p>
+    </aside>
+    <main class="main">
+      <div class="document-bar">
+        <div>
+          <div id="documentTitle" class="document-title">No document selected</div>
+          <div id="saveStatus" class="save-status" role="status" aria-live="polite">Ready</div>
+        </div>
+        <div class="document-actions">
+          <button class="button secondary small" id="printDocument" type="button">Print</button>
+          <button class="button secondary small" id="renameDocument" type="button">Rename</button>
+          <button class="button danger small" id="deleteDocument" type="button">Delete</button>
+        </div>
+      </div>
+      <div id="toolbar" class="toolbar" hidden>
+        <button id="bold" type="button" title="Bold"><strong>B</strong></button>
+        <button id="italic" type="button" title="Italic"><em>I</em></button>
+        <button id="heading" type="button" title="Heading 1">H1</button>
+        <button id="bulletList" type="button" title="Bulleted list">• List</button>
+        <button id="orderedList" type="button" title="Numbered list">1. List</button>
+        <button id="blockquote" type="button" title="Quote">Quote</button>
+      </div>
+      <section class="work-area">
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">✎</div>
+          <h1>Your workspace, on your device</h1>
+          <p>Open a local folder to edit Markdown documents. Office Suite does not upload or host your files.</p>
+        </div>
+        <div class="editor-column">
+          <div id="editor" class="editor"></div>
+        </div>
+        <div class="preview-column">
+          <div class="preview-heading">PREVIEW</div>
+          <div id="preview" class="preview"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
