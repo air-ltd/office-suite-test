@@ -40,3 +40,18 @@
 .diagram-item-icon{flex:0 0 auto;color:#5275a8;font-size:16px;line-height:1.1}
 .diagram-item-label{min-width:0;overflow-wrap:anywhere}
 @media(max-width:560px){.diagrams{max-height:30%}.diagram-item{font-size:11px;padding:7px 5px}}
+
+/* Diagram edit affordance */
+.diagram-preview-card{position:relative;padding:42px 16px 18px;min-height:150px}
+.diagram-edit-button,.diagram-control{position:absolute;top:7px;right:7px;z-index:2;display:grid;place-items:center;width:30px;height:30px;padding:5px;border:1px solid #d0d9e5;border-radius:6px;background:#fff;color:#344054;cursor:pointer;box-shadow:0 1px 3px #10182818}
+.diagram-edit-button:hover,.diagram-control:hover{background:#edf2f9;border-color:#9aacc4}
+.diagram-edit-button svg,.diagram-control svg{width:18px;height:18px;display:block}
+.oos-diagram-node{position:relative;display:inline-block;width:100%;vertical-align:middle}
+.oos-diagram-node .diagram-controls{position:absolute;top:6px;right:6px;z-index:3;opacity:1;pointer-events:auto}
+.oos-diagram-node .diagram-control{position:static}
+.text-button{display:inline-block;margin:8px 0 0;padding:0;border:0;background:none;color:#5275a8;text-decoration:underline;font:inherit;font-size:10px;cursor:pointer}
+@media print {
+  .diagram-preview-card{display:block;border:0;border-radius:0;background:white;padding:0;margin:10px 0;break-inside:avoid}
+  .diagram-preview-card img{max-height:none;max-width:100%;width:auto}
+  .diagram-edit-button,.diagram-controls{display:none!important}
+}
