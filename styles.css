@@ -31,3 +31,12 @@
 
 .diagram-preview-card img{display:block;flex:1 1 auto;min-width:0;max-width:100%;max-height:520px;width:auto;height:auto;object-fit:contain}
 .diagram-preview-card button{flex:0 0 auto}
+
+/* Sidebar diagram navigation */
+.diagrams-heading{padding:14px 7px 8px;border-top:1px solid #edf0f4;margin-top:8px}
+.diagrams{flex:0 1 auto;max-height:34%;min-height:54px;overflow:auto}
+.diagram-item{display:flex;align-items:flex-start;gap:7px;width:100%;border:0;background:white;color:#344054;text-align:left;padding:8px 7px;border-radius:6px;cursor:pointer;font:12px/1.4 inherit}
+.diagram-item:hover{background:#edf2f9}
+.diagram-item-icon{flex:0 0 auto;color:#5275a8;font-size:16px;line-height:1.1}
+.diagram-item-label{min-width:0;overflow-wrap:anywhere}
+@media(max-width:560px){.diagrams{max-height:30%}.diagram-item{font-size:11px;padding:7px 5px}}
