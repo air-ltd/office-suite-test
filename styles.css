@@ -10,3 +10,24 @@
   .preview pre, .preview table { break-inside: avoid; }
   .preview img { max-width: 100%; }
 }
+
+/* Expanded authoring tools */
+.toolbar{flex-wrap:wrap;gap:3px;max-height:116px;overflow:auto}
+.tool-group{display:flex;align-items:center;gap:2px;padding-right:6px;margin-right:3px;border-right:1px solid var(--line)}
+.tool-group:last-child{border:0;margin-left:auto}
+.toolbar button{min-width:30px;height:30px;padding:4px 7px;font:12px/1.2 inherit}
+.toolbar button:focus-visible,.button:focus-visible{outline:2px solid #245b9a;outline-offset:2px}
+.source-editor{display:block;width:100%;max-width:920px;min-height:calc(100vh - 230px);height:100%;margin:0 auto;padding:34px;border:1px solid #e0e5ec;border-radius:4px;resize:vertical;outline:none;background:#fff;color:#26354b;box-shadow:0 2px 12px #10182812;font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;tab-size:2;white-space:pre;overflow:auto}
+.diagram-preview-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 16px;margin:16px 0;border:1px solid #dce3ec;border-radius:8px;background:#f8fafc;color:#344054;font-size:13px}
+.diagram-modal{position:fixed;inset:0;z-index:100;background:#101828d9;display:grid;place-items:center;padding:2vh 2vw}
+.diagram-panel{width:96vw;height:96vh;background:white;border-radius:9px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px #0006}
+.diagram-header{height:46px;flex:0 0 46px;display:flex;align-items:center;justify-content:space-between;padding:7px 12px;border-bottom:1px solid var(--line);color:#26354b;font-size:13px}
+.diagram-panel iframe{width:100%;height:100%;flex:1;border:0;background:white}
+@media(max-width:700px){.toolbar{max-height:140px}.tool-group:last-child{margin-left:0}.diagram-panel{width:100%;height:100%;border-radius:0}.diagram-modal{padding:0}.source-editor{padding:18px;min-height:65vh}}
+@media print{.diagram-modal{display:none!important}}
+
+.diagram-placeholder{display:flex;min-height:148px;align-items:center;justify-content:center;padding:26px 18px;border:1px dashed #b9c7d8;border-radius:7px;background:#f8fafc;color:#526174;font-size:13px;text-align:center}
+.oos-diagram-node .diagram-controls{opacity:1;pointer-events:auto}
+
+.diagram-preview-card img{display:block;flex:1 1 auto;min-width:0;max-width:100%;max-height:520px;width:auto;height:auto;object-fit:contain}
+.diagram-preview-card button{flex:0 0 auto}
