@@ -100,6 +100,23 @@
       </section>
     </main>
   </div>
+  <dialog id="linkDialog" class="link-dialog" aria-labelledby="linkDialogTitle">
+    <form id="linkForm" method="dialog">
+      <h2 id="linkDialogTitle">Edit hyperlink</h2>
+      <label for="linkText">Display text</label>
+      <input id="linkText" name="linkText" type="text" autocomplete="off" required>
+      <label for="linkUrl">Destination URL</label>
+      <input id="linkUrl" name="linkUrl" type="text" inputmode="url" autocomplete="url" placeholder="https://example.com">
+      <p id="linkError" class="link-error" role="alert" aria-live="polite"></p>
+      <div class="link-dialog-actions">
+        <button id="removeLink" class="button danger small" type="button" hidden>Remove link</button>
+        <span>
+          <button id="cancelLink" class="button secondary small" type="button">Cancel</button>
+          <button class="button small" type="submit">Apply</button>
+        </span>
+      </div>
+    </form>
+  </dialog>
   <div id="diagramModal" class="diagram-modal" hidden role="dialog" aria-modal="true" aria-labelledby="diagramTitle">
     <div class="diagram-panel">
       <div class="diagram-header"><strong id="diagramTitle">Diagram</strong><button id="closeDiagram" class="button secondary small" type="button">Close</button></div>

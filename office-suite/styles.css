@@ -69,3 +69,27 @@
 .workspace-item-menu-popover button:hover:not(:disabled){background:#edf2f9}
 .workspace-item-menu-popover button.danger{color:#b42318}
 .workspace-item-menu-popover button:disabled{opacity:.45;cursor:not-allowed}
+
+
+/* Hyperlink editor */
+.link-dialog {
+  width: min(440px, calc(100vw - 32px));
+  max-width: none;
+  padding: 22px;
+  border: 1px solid #d7dee8;
+  border-radius: 10px;
+  color: #26354b;
+  box-shadow: 0 18px 50px #10182838;
+}
+.link-dialog::backdrop { background: #10182880; }
+.link-dialog h2 { margin: 0 0 18px; font-size: 17px; color: var(--navy); }
+.link-dialog label { display: block; margin: 12px 0 5px; font-size: 12px; font-weight: 650; color: #475467; }
+.link-dialog input {
+  display: block; width: 100%; min-height: 38px; padding: 8px 10px;
+  border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;
+  color: #26354b; font: 13px/1.4 inherit;
+}
+.link-dialog input:focus { outline: 2px solid #5275a8; outline-offset: 1px; border-color: #5275a8; }
+.link-error { min-height: 18px; margin: 7px 0 0; color: #b42318; font-size: 11px; }
+.link-dialog-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; }
+.link-dialog-actions > span { display: flex; gap: 8px; }
