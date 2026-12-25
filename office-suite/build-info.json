@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "application": "Office Suite Pages",
+  "environment": "test",
+  "sourceRepository": "air-ltd/office-suite",
+  "sourceCommit": "1f01e5d702f013284e34fe4412326c6d011a070f",
+  "sourceRef": "refs/pull/50/merge",
+  "workflow": "air-ltd/office-suite/.github/workflows/ci.yml@refs/pull/50/merge",
+  "runId": "51769926748",
+  "runAttempt": "1",
+  "builtAt": "2026-12-25T10:23:40.494Z"
+}
