@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' https://api.github.com ; frame-src https://embed.diagrams.net;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' https://api.github.com; frame-src https://embed.diagrams.net;">
   <meta name="referrer" content="no-referrer">
   <title>Office Suite — Local Workspace</title>
   <link rel="stylesheet" href="./styles.css">
@@ -15,7 +15,7 @@
     <div class="brand">Office Suite <span>Pages edition</span></div>
     <div class="top-actions">
       <a class="button secondary small" href="./about.html">About</a>
-      <button class="button secondary" id="githubConnect" type="button">Connect GitHub</button>
+      <button class="button secondary" id="githubConnect" type="button" hidden>Connect GitHub</button>
       <button class="button secondary" id="githubDisconnect" type="button" hidden>Disconnect GitHub</button>
       <button class="button secondary" id="reviewCommit" type="button" hidden>Review &amp; commit</button>
       <button class="button secondary" id="reconnectFolder" type="button" hidden>Reconnect folder</button>
@@ -127,6 +127,26 @@
       <iframe id="diagramFrame" title="Draw.io diagram editor" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
     </div>
   </div>
+  <dialog id="githubPatDialog" class="link-dialog" aria-labelledby="githubPatTitle">
+    <form id="githubPatForm">
+      <h2 id="githubPatTitle">Connect a GitHub test repository</h2>
+      <p><strong>Test-only:</strong> the Pages site shares its origin with other projects. Malicious JavaScript on that origin could access an active token. Use a dedicated browser profile and a disposable repository containing no sensitive data.</p>
+      <p>Create a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">fine-grained personal access token</a> with:</p>
+      <ul>
+        <li>Resource owner: the owner of your disposable test repository.</li>
+        <li>Repository access: <strong>Only select repositories</strong>; select exactly one disposable test repository.</li>
+        <li>Repository permissions: <strong>Contents — Read and write</strong>; <strong>Metadata — Read-only</strong>.</li>
+        <li>All other permissions: No access. Set a short expiry (7 days is suitable for initial testing).</li>
+      </ul>
+      <label for="githubPatInput">Fine-grained personal access token</label>
+      <input id="githubPatInput" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" required>
+      <p class="support-message">The token is used only in this page's memory. It is not saved in browser storage. Reloading or closing the page clears it. Disconnect clears it locally; revoke it separately in GitHub settings.</p>
+      <div class="link-dialog-actions">
+        <button id="cancelGithubPat" class="button secondary small" type="button">Cancel</button>
+        <button class="button small" type="submit">Connect</button>
+      </div>
+    </form>
+  </dialog>
   <dialog id="githubCommitDialog" class="link-dialog" aria-labelledby="githubCommitTitle">
     <div>
       <h2 id="githubCommitTitle">Review GitHub changes</h2>

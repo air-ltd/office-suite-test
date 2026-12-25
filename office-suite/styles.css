@@ -104,3 +104,9 @@
 .github-change-item h3{margin:0 0 7px;font-size:12px;color:#344054;overflow-wrap:anywhere}
 .github-change-item pre{max-height:260px;overflow:auto;margin:0;padding:10px;border-radius:5px;background:#f5f7fa;color:#344054;font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:760px){.topbar{padding:8px 12px;align-items:flex-start;flex-wrap:wrap}.top-actions{justify-content:flex-start}.top-actions .button{font-size:11px;padding:6px 8px}}
+
+
+/* Fine-grained PAT entry: keep the risk notice and permissions readable. */
+#githubPatDialog { width: min(620px, calc(100vw - 32px)); max-height: 90vh; overflow-y: auto; }
+#githubPatDialog ul { padding-left: 22px; margin: 8px 0 14px; font-size: 12px; }
+#githubPatDialog p { font-size: 12px; line-height: 1.5; }
