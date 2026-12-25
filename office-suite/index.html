@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; frame-src https://embed.diagrams.net;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' https://api.github.com ; frame-src https://embed.diagrams.net;">
   <meta name="referrer" content="no-referrer">
   <title>Office Suite — Local Workspace</title>
   <link rel="stylesheet" href="./styles.css">
+  <script src="./github-runtime-config.js"></script>
   <script type="module" src="./assets/app.js"></script>
 </head>
 <body>
@@ -14,6 +15,9 @@
     <div class="brand">Office Suite <span>Pages edition</span></div>
     <div class="top-actions">
       <a class="button secondary small" href="./about.html">About</a>
+      <button class="button secondary" id="githubConnect" type="button">Connect GitHub</button>
+      <button class="button secondary" id="githubDisconnect" type="button" hidden>Disconnect GitHub</button>
+      <button class="button secondary" id="reviewCommit" type="button" hidden>Review &amp; commit</button>
       <button class="button secondary" id="reconnectFolder" type="button" hidden>Reconnect folder</button>
       <button class="button" id="openFolder" type="button">Open folder</button>
     </div>
@@ -123,5 +127,20 @@
       <iframe id="diagramFrame" title="Draw.io diagram editor" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
     </div>
   </div>
+  <dialog id="githubCommitDialog" class="link-dialog" aria-labelledby="githubCommitTitle">
+    <div>
+      <h2 id="githubCommitTitle">Review GitHub changes</h2>
+      <p id="githubCommitIdentity"></p>
+      <p>These changes are still local to this page. Nothing is sent to GitHub until you commit.</p>
+      <div id="githubChangeReview" class="github-change-review"></div>
+      <label for="githubCommitMessage">Commit message</label>
+      <input id="githubCommitMessage" type="text" maxlength="200" autocomplete="off" value="Update Office Suite documents">
+      <p id="githubCommitError" class="link-error" role="alert" aria-live="polite"></p>
+      <div class="link-dialog-actions">
+        <button id="cancelGithubCommit" class="button secondary small" type="button">Cancel</button>
+        <button id="confirmGithubCommit" class="button small" type="button">Commit changes</button>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>

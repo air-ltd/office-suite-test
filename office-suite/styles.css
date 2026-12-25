@@ -93,3 +93,14 @@
 .link-error { min-height: 18px; margin: 7px 0 0; color: #b42318; font-size: 11px; }
 .link-dialog-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; }
 .link-dialog-actions > span { display: flex; gap: 8px; }
+
+
+/* GitHub repository commit review */
+.topbar{gap:12px;min-height:62px;height:auto}
+.top-actions{flex-wrap:wrap;justify-content:flex-end}
+.github-change-review{max-height:48vh;overflow:auto;border:1px solid #e2e7ee;border-radius:7px;padding:8px;margin:12px 0}
+.github-change-item{padding:8px 4px;border-bottom:1px solid #edf0f4}
+.github-change-item:last-child{border-bottom:0}
+.github-change-item h3{margin:0 0 7px;font-size:12px;color:#344054;overflow-wrap:anywhere}
+.github-change-item pre{max-height:260px;overflow:auto;margin:0;padding:10px;border-radius:5px;background:#f5f7fa;color:#344054;font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:760px){.topbar{padding:8px 12px;align-items:flex-start;flex-wrap:wrap}.top-actions{justify-content:flex-start}.top-actions .button{font-size:11px;padding:6px 8px}}
