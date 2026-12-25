@@ -110,3 +110,20 @@
 #githubPatDialog { width: min(620px, calc(100vw - 32px)); max-height: 90vh; overflow-y: auto; }
 #githubPatDialog ul { padding-left: 22px; margin: 8px 0 14px; font-size: 12px; }
 #githubPatDialog p { font-size: 12px; line-height: 1.5; }
+
+
+/* Workspace-level and per-item indication of GitHub changes not yet committed. */
+.pending-changes-status{display:inline-flex;align-items:center;padding:5px 9px;border:1px solid #f3c78b;border-radius:999px;background:#fff8eb;color:#9a4d0b;font-size:11px;font-weight:700;white-space:nowrap}
+.pending-change-marker{align-self:center;flex:0 0 auto;padding:3px 6px;border-radius:4px;background:#fff4e5;color:#9a4d0b;font-size:9px;font-weight:700;line-height:1.3;white-space:nowrap}
+.pending-change-marker.pending-delete{background:#fef3f2;color:#b42318}
+.workspace-item-pending-delete .pending-delete{text-decoration:line-through;color:#98a2b3}
+.workspace-item-pending-delete .pending-delete:disabled{opacity:1;cursor:default}
+.workspace-item .pending-change-marker{margin:5px 2px 0 0}
+@media(max-width:760px){.pending-changes-status{font-size:10px;padding:4px 7px}}
+
+/* Keep checklist controls and text in distinct columns in the Pages editor. */
+.oos-prosemirror li.oos-task-item{display:grid!important;grid-template-columns:18px minmax(0,1fr)!important;column-gap:8px;align-items:start;list-style:none;padding:0;width:100%}
+.oos-prosemirror li.oos-task-item>label{grid-column:1;grid-row:1;display:flex;align-items:flex-start;width:18px;margin:5px 0 0}
+.oos-prosemirror li.oos-task-item>label input[type=checkbox]{display:block;flex:0 0 auto;margin:0;accent-color:#5275a8;cursor:pointer}
+.oos-prosemirror li.oos-task-item>div,.oos-prosemirror li.oos-task-item>p{grid-column:2;grid-row:1;display:block;min-width:0;margin:0}
+.oos-prosemirror li.oos-task-item>div>p{margin:0}
